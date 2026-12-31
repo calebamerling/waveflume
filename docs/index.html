@@ -5,13 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Waveflume: live wave simulator</title>
 <meta name="description" content="A live wave flume simulator. Change the motor speed and the absorber and watch the waves.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="scene">
-<canvas id="scene" role="img" aria-label="Side view of the flume, drawn to scale: a turning crank, a rod, a hinged paddle and the waves it makes, with a rubber duck floating on them"></canvas>
 <div class="title"><h1>Live wave simulator</h1><p>Change the motor or the absorber and watch the waves. Tap the water to splash it.</p></div>
+<canvas id="scene" role="img" aria-label="Side view of the flume, drawn to scale: a turning crank, a rod, a hinged paddle and the waves it makes, with a rubber duck floating on them"></canvas>
 </header>
 <div class="verdict" id="verdict" data-s="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="vicon"/></svg><div id="vtext" aria-live="polite"></div></div>
 
@@ -25,8 +24,8 @@
 </div>
 <div class="panel">
 <div>
-<div class="ctl"><div class="row"><label for="rpm">Motor speed</label><input type="number" id="rpm" min="400" max="1751" step="1" inputmode="numeric"><span class="unit">rpm</span></div>
-<div class="row"><button class="sq" data-rpm="-10" aria-label="Slower by 10 rpm">−</button><input type="range" id="rpmS" min="400" max="1751" step="1" aria-label="Motor speed slider"><button class="sq" data-rpm="10" aria-label="Faster by 10 rpm">+</button></div></div>
+<div class="ctl"><div class="row"><label for="rpm">Motor speed</label><input type="number" id="rpm" min="300" max="1751" step="1" inputmode="numeric"><span class="unit">rpm</span></div>
+<div class="row"><button class="sq" data-rpm="-10" aria-label="Slower by 10 rpm">−</button><input type="range" id="rpmS" min="300" max="1751" step="1" aria-label="Motor speed slider"><button class="sq" data-rpm="10" aria-label="Faster by 10 rpm">+</button></div></div>
 <div class="ctl"><div class="row"><label for="rad">Crank radius</label><input type="number" id="rad" min="1" max="12" step="any" inputmode="decimal"><span class="unit">in</span></div>
 <div class="row"><button class="sq" data-rad="-1" aria-label="Next smaller hole">−</button><input type="range" id="radS" min="1" max="12" step="0.1" aria-label="Crank radius slider"><button class="sq" data-rad="1" aria-label="Next larger hole">+</button></div>
 <p class="hint" id="hole"></p></div>

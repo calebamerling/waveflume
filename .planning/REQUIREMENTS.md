@@ -7,23 +7,23 @@
 
 ### Live Simulation
 
-- [ ] **SIM-01**: User sees the water, paddle and crank move in real time in a side view
-- [ ] **SIM-02**: Results match the original live simulator for the same settings and reflection value
-- [ ] **SIM-03**: User sees wave height, frequency, wavelength, share of breaking height and crank torque for the current settings
-- [ ] **SIM-04**: User is warned when waves would break, torque is too high, or the crank radius can't be set on the real plate
+- [x] **SIM-01**: User sees the water, paddle and crank move in real time in a side view
+- [x] **SIM-02**: Results match the original live simulator for the same settings and reflection value
+- [x] **SIM-03**: User sees wave height, frequency, wavelength, share of breaking height and crank torque for the current settings
+- [x] **SIM-04**: User is warned when waves would break, torque is too high, or the crank radius can't be set on the real plate
 
 ### Controls
 
-- [ ] **CTRL-01**: User can set any motor speed from 400 to 1751 rpm with a slider or by typing
-- [ ] **CTRL-02**: User can choose the absorber from a menu, and the reflection used depends on both absorber and speed
-- [ ] **CTRL-03**: User can set the crank radius and switch between the 12 ft and 30 ft tanks
-- [ ] **CTRL-04**: User can start, stop, slow down and restart from still water
-- [ ] **CTRL-05**: User can do all of this on a phone
+- [x] **CTRL-01**: User can set any motor speed from 300 to 1751 rpm with a slider or by typing
+- [x] **CTRL-02**: User can choose the absorber from a menu, and the reflection used depends on both absorber and speed
+- [x] **CTRL-03**: User can set the crank radius and switch between the 12 ft and 30 ft tanks
+- [x] **CTRL-04**: User can start, stop, slow down and restart from still water
+- [x] **CTRL-05**: User can do all of this on a phone
 
 ### Sharing
 
 - [ ] **SHARE-01**: Anyone can open the app at a public web address without logging in
-- [ ] **SHARE-02**: User can copy a link that opens the same settings for someone else
+- [x] **SHARE-02**: User can copy a link that opens the same settings for someone else
 
 ### 3D Tank and Saved Runs
 
@@ -54,17 +54,17 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SIM-01 | Phase 1 | Pending |
-| SIM-02 | Phase 1 | Pending |
-| SIM-03 | Phase 1 | Pending |
-| SIM-04 | Phase 1 | Pending |
-| CTRL-01 | Phase 1 | Pending |
-| CTRL-02 | Phase 1 | Pending |
-| CTRL-03 | Phase 1 | Pending |
-| CTRL-04 | Phase 1 | Pending |
-| CTRL-05 | Phase 1 | Pending |
-| SHARE-01 | Phase 1 | Pending |
-| SHARE-02 | Phase 1 | Pending |
+| SIM-01 | Phase 1 | Complete |
+| SIM-02 | Phase 1 | Complete |
+| SIM-03 | Phase 1 | Complete |
+| SIM-04 | Phase 1 | Complete |
+| CTRL-01 | Phase 1 | Complete |
+| CTRL-02 | Phase 1 | Complete |
+| CTRL-03 | Phase 1 | Complete |
+| CTRL-04 | Phase 1 | Complete |
+| CTRL-05 | Phase 1 | Complete |
+| SHARE-01 | Phase 1 | Waiting for GitHub Pages |
+| SHARE-02 | Phase 1 | Complete |
 | VIEW-01 | Phase 2 | Pending |
 | VIEW-02 | Phase 2 | Pending |
 | VIEW-03 | Phase 2 | Pending |

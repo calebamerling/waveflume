@@ -6,7 +6,7 @@ First put a working live tank on the web so the team can use it right away. Then
 
 ## Phases
 
-- [ ] **Phase 1: Live Tank Online** - A public page with the live side view, all controls and shareable links
+- [x] **Phase 1: Live Tank Online** - A public page with the live side view, all controls and shareable links
 - [ ] **Phase 2: 3D Tank and Full Simulations** - The CAD flume, saved runs, labels and absorber comparison
 
 ## Phase Details
@@ -22,7 +22,10 @@ First put a working live tank on the web so the team can use it right away. Then
   3. Automated tests show the ported model gives the same numbers as the original `model.js`
   4. A copied link opens the same settings on another device
   5. Settings that would break waves or overload the motor show a plain warning
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [x] 01-01: Live tank, absorber menu and links
 **UI hint**: yes
 
 ### Phase 2: 3D Tank and Full Simulations
@@ -45,5 +48,5 @@ First put a working live tank on the web so the team can use it right away. Then
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Live Tank Online | 0/TBD | Not started | - |
+| 1. Live Tank Online | 1/1 | Complete | 2026-12-31 |
 | 2. 3D Tank and Full Simulations | 0/TBD | Not started | - |

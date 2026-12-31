@@ -1,7 +1,7 @@
 /* The page: controls, drawing and the time loop. Physics lives in model.js, absorbers in absorbers.js. */
 {
 const F = window.Flume, AB = window.Absorbers, SH = window.Share, IN = F.inch, $ = id => document.getElementById(id), PI2 = 2 * Math.PI;
-const RPM = [400, 1751], RAD = [1, 12], PLATE = { new: 8.5, old: 8.63 }, DUCK = .95, DT = 1 / 60, SPAN = 24, GAP = [30, 65], FOAM = [43 * F.inch, 5 * F.inch];   // foam beach: front and back edge from the end wall, scaled from the drawing
+const RPM = [300, 1751], RAD = [1, 12], PLATE = { new: 8.5, old: 8.63 }, DUCK = .95, DT = 1 / 60, SPAN = 24, GAP = [30, 65], FOAM = [43 * F.inch, 5 * F.inch];   // foam beach: front and back edge from the end wall, scaled from the drawing
 const PRE = [
   ['Clean 84 mm', 785, 5, 'new', 'The worked example in the plate design: 5 in hole at 1 Hz.'],
   ['Tallest run', 785, 8.5, 'new', 'The last hole at 1 Hz. It is steep, but still inside the design.'],
@@ -226,12 +226,12 @@ function drawMap() {
   area(C.z0, flat(0), G.half); area(C.z1, G.half, G.stop); area(C.z2, G.stop, G.brk); area(C.z3, G.brk, flat(120));
   c.strokeStyle = C.ink; c.globalAlpha = .45; c.lineWidth = 1; for (const [, P, b] of G.h) path(P.filter((p, i) => p[1] < b[i][1])); c.globalAlpha = 1;
   c.font = font(13, 600); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = C.ink;
-  for (const [a, P, b] of G.h) { const i = P.findIndex(p => p[1] < (a == 150 ? 10.6 : 1.6 + (p[0] - 400) * .0185)); if (i < 0) continue; const t = P[i][1] / b[i][1]; c.strokeStyle = t < .5 ? C.z0 : t < .72 ? C.z1 : C.z2; c.lineWidth = 7; c.lineJoin = 'round'; const X = x(P[i][0]) + 6, Y = y(P[i][1]); c.strokeText(a + ' mm', X, Y); c.fillText(a + ' mm', X, Y); }
+  for (const [a, P, b] of G.h) { const i = P.findIndex(p => p[1] < (a == 150 ? 10.6 : 1.6 + (p[0] - 300) * .0172)); if (i < 0) continue; const t = P[i][1] / b[i][1]; c.strokeStyle = t < .5 ? C.z0 : t < .72 ? C.z1 : C.z2; c.lineWidth = 7; c.lineJoin = 'round'; const X = x(P[i][0]) + 6, Y = y(P[i][1]); c.strokeText(a + ' mm', X, Y); c.fillText(a + ' mm', X, Y); }
   c.strokeStyle = C.ink; c.lineWidth = 2; c.setLineDash([7, 5]); const pl = PLATE[S.rod]; c.beginPath(); c.moveTo(x(RPM[0]), y(pl)); c.lineTo(w, y(pl)); c.stroke(); c.setLineDash([2, 5]); c.lineCap = 'round'; path(G.tq); c.setLineDash([]); c.restore();
   c.fillStyle = C.ink; c.font = font(14, 600); c.textAlign = 'right'; c.fillText('Breaks', x(1735), y(4)); c.fillText('Motor torque limit', x(1735), y(G.tq.at(-1)[1]) + 15);
-  c.textAlign = 'left'; c.fillText('Clean', x(425), y(1.7)); c.textAlign = 'right'; c.fillText(S.rod == 'new' ? 'Last plate hole' : 'Present radius', x(1735), y(pl) - 11);
+  c.textAlign = 'left'; c.fillText('Clean', x(325), y(1.7)); c.textAlign = 'right'; c.fillText(S.rod == 'new' ? 'Last plate hole' : 'Present radius', x(1735), y(pl) - 11);
   { const at = (P, v) => P.reduce((a, p) => Math.abs(p[0] - v) < Math.abs(a[0] - v) ? p : a)[1], mid = (A, B, v) => y((at(A, v) + at(B, v)) / 2); c.textAlign = 'center'; c.fillText('Steep', x(1010), mid(G.half, G.stop, 1010)); c.fillText('Stop', x(1010), mid(G.stop, G.brk, 1010)); }
-  c.font = font(13); c.fillStyle = C.soft; c.textAlign = 'right'; for (const r of [1, 3, 5, 7, 9, 11]) c.fillText(r, l - 7, y(r)); c.textAlign = 'center'; for (const v of [400, 700, 1000, 1300, 1600]) c.fillText(v, x(v), h - bt + 13);
+  c.font = font(13); c.fillStyle = C.soft; c.textAlign = 'right'; for (const r of [1, 3, 5, 7, 9, 11]) c.fillText(r, l - 7, y(r)); c.textAlign = 'center'; for (const v of [300, 600, 900, 1200, 1500]) c.fillText(v, x(v), h - bt + 13);
   c.fillText('Motor speed, rpm. Radius up the side, in.', l + (w - l) / 2, h - 9);
   c.strokeStyle = C.wall; c.lineWidth = 3; c.fillStyle = C.crank; c.beginPath(); c.arc(x(S.rpm), y(S.r), 10, 0, PI2); c.fill(); c.stroke(); c.textBaseline = 'alphabetic';
 }

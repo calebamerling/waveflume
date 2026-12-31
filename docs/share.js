@@ -1,6 +1,6 @@
 /* Settings <-> the part of a link after the #. Bad or missing values are dropped, never trusted. */
 (function (root) {
-  const NUM = { rpm: [400, 1751], r: [1, 12], probe: [12, 330], back: [30, 65] };
+  const NUM = { rpm: [300, 1751], r: [1, 12], probe: [12, 330], back: [30, 65] };
   const WORD = { rod: ['new', 'old'], tank: ['short', 'long'] };
   function write(s) {
     const q = new URLSearchParams();

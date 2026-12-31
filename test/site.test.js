@@ -20,7 +20,7 @@ test('an absorber never simulated in the 30 ft tank is refused there', () => {
   for (const id of ['lowered', 'lite', 'own', 'soft']) { assert.equal(A.reflect(id, 'long', 720), null); assert.ok(A.reflect(id, 'short', 720)); }
 });
 test('reflection always stays between 0 and 0.95', () => {
-  for (const id in A.LIST) for (const t of ['short', 'long']) for (let r = 400; r <= 1751; r++) { const e = A.reflect(id, t, r); if (e) assert.ok(e.k >= 0 && e.k <= .95); }
+  for (const id in A.LIST) for (const t of ['short', 'long']) for (let r = 300; r <= 1751; r++) { const e = A.reflect(id, t, r); if (e) assert.ok(e.k >= 0 && e.k <= .95); }
 });
 test('a link brings back the same settings', () => {
   const s = { rpm: 653, r: 7.5, tank: 'long', end: 'beach60', rod: 'new', probe: 90, back: 53 };
