@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Waveflume: crank bar runs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c22);--ink:light-dark(#08262e,#e9f6f7);--soft:light-dark(#47636a,#a5c3c8);--line:light-dark(#c9d9dc,#23444c);--air:light-dark(#e6f2f3,#0e2a32);--water:light-dark(#14808f,#17899a);--deep:light-dark(#0b5461,#0a4854);--steel:light-dark(#2d3b40,#93a8ad);--panel:light-dark(#6f8a91,#c4d6d9);--hot:light-dark(#d9480f,#ff8a4c);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(4vw,16px);max-width:1320px;margin:auto}
+header{padding-block:22px 14px}
+h1{font-weight:700;font-size:clamp(28px,4.4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+p{margin:0;max-width:68ch}header p,.note{color:var(--soft)}
+#stage{display:block;width:100%;background:var(--air)}
+.trace{background:var(--deep);color:#fff}#trace{display:block;width:100%;height:150px}
+main{padding-block:18px 48px;display:grid;gap:18px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 40px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:18px;padding:0;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:6px 14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d0b02)}
+button:hover{border-color:var(--hot)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.play{align-items:center}input[type=range]{flex:1 1 180px;height:44px;accent-color:var(--hot)}
+output{font-variant-numeric:tabular-nums;min-width:6ch}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0;border-block:2px solid var(--ink);padding-block:14px}
+dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:700;font-size:clamp(22px,3vw,36px);line-height:1.15;font-variant-numeric:tabular-nums}
+@media(max-width:560px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><p><a href="index.html" style="color:inherit">Back to the flume simulator</a></p><h1>One bar, seven wave heights</h1><p id="lead">Side view of the arm with the new crank bar, played back from the full water simulation at true scale. These runs use a different tank from the main simulator, so don’t compare the two directly.</p></header>
+<canvas id="stage" role="img" aria-label="Side view of the crank, arm, paddle and simulated water"></canvas>
+<div class="trace"><canvas id="trace" role="img" aria-label="Water level at the dashed line over time"></canvas></div>
+<main>
+<div class="row play"><button id="play" type="button">Pause</button><button id="slow" type="button" aria-pressed="false">Slow motion</button><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Time in the run"><output id="clock">0.0 s</output></div>
+<div class="sets"><fieldset><legend>Change the height: move the bearing</legend><div class="row" id="holes"></div><p class="note">All at 785 rpm. The period stays at one second.</p></fieldset>
+<fieldset><legend>Change the period: change the speed</legend><div class="row" id="speeds"></div><p class="note" id="snote">All close to 50 mm, using the hole that suits each speed.</p></fieldset></div>
+<dl><div><dt>Hole</dt><dd id="d1">–</dd></div><div><dt>Motor speed</dt><dd id="d2">–</dd></div><div><dt>Wave height</dt><dd id="d3">–</dd></div><div><dt>Time between waves</dt><dd id="d4">–</dd></div></dl>
+<p class="note">This is a calculation, not a film of your flume. The water surface and the paddle's motion come from the runs, and the crank and arm are drawn from the same sizes. The simulated tank is 24 ft long with a soft beach at its far end and a foam sheet behind the paddle, so your own waves may bounce back more. Heights are averages along the tank once the waves settle, in 18.5 in of water.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),S=$('stage'),R=$('trace'),G=1.3462,HZ=.0381,AX=G-.9398,AZ=1.3335,LP=1.27,ARM=1.0414,D=.4699,PH=78*Math.PI/180,PX=G+1.6
+let runs=[],run,t=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,last=0,W=0,H=0,sc=1,x0=.0,dpr=1
+const col=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c}
+let C={};const colours=()=>{for(const n of['ink','soft','line','air','water','deep','steel','panel','hot'])C[n]=col(n)}
+const end=()=>run.th.length/run.fps-.05
+const lerp=f=>{const i=Math.min(run.th.length-2,Math.floor(f)),k=Math.min(1,f-i);return[i,k]}
+const angle=s=>{const[i,k]=lerp(s*run.fps);return run.th[i]*(1-k)+run.th[i+1]*k}
+const level=(x,s)=>{const[i,k]=lerp(s*run.fps),q=Math.max(0,Math.min(run.nx-1.001,(x-run.x0)/run.dx)),j=Math.floor(q),m=q-j,e=run.e,n=run.nx,a=e[i*n+j]*(1-m)+e[i*n+j+1]*m,b=e[(i+1)*n+j]*(1-m)+e[(i+1)*n+j+1]*m;return(a*(1-k)+b*k)/1000}
+const crank=s=>{const w=2*Math.PI/run.T,r=2*run.T;return PH+(s<r?w*s*s/2/r:w*(s-r/2))}
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=S.clientWidth;const span=W<600?3.5:W<900?4.6:5.75;sc=W/span;x0=W<600?.05:0;H=Math.round(1.74*sc+34);S.style.height=H+'px';for(const c of[S,R]){c.width=c.clientWidth*dpr;c.height=c.clientHeight*dpr}draw()}
+const X=x=>(x-x0)*sc,Z=z=>H-26-z*sc
+function draw(){if(!run)return;const g=S.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=C.air;g.fillRect(0,0,W,H)
+ const th=angle(t),gx=G+Math.tan(th)*(D-HZ),x1=x0+W/sc
+ const body=(a,b,ea,eb)=>{const gr=g.createLinearGradient(0,Z(D),0,Z(0));gr.addColorStop(0,C.water);gr.addColorStop(1,C.deep);g.fillStyle=gr;g.beginPath();g.moveTo(X(a===gx?G:a),Z(0));const p=[];for(let i=0;i<=160;i++){const x=a+(b-a)*i/160,y=D+level(Math.max(ea,Math.min(eb,x)),t);p.push([X(x),Z(y)]);g.lineTo(X(x),Z(y))}g.lineTo(X(b===gx?G:b),Z(0));g.fill();g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.strokeStyle='#bfeaf0';g.lineWidth=2;g.stroke()}
+ body(Math.max(x0,0),gx,0,gx-.07);body(gx,Math.min(x1,7.19),gx+.08,7.19)
+ g.fillStyle='#ffd86b55';g.fillRect(X(G-.234),Z(.8),.082*sc,.8*sc);g.strokeStyle='#d9a520';g.lineWidth=1.5;g.strokeRect(X(G-.234),Z(.8),.082*sc,.8*sc)
+ g.fillStyle=C.steel;g.fillRect(0,Z(0),W,40)
+ g.setLineDash([5,5]);g.strokeStyle=C.ink;g.lineWidth=1.5;g.beginPath();g.moveTo(X(PX),Z(.74));g.lineTo(X(PX),Z(0));g.stroke();g.setLineDash([])
+ const f=Math.max(13,Math.min(16,W/60));g.font=`500 ${f}px Barlow,sans-serif`;g.fillStyle=C.ink;g.textAlign='center';g.fillText('level traced here',X(PX),Z(.78))
+ g.textAlign='left'
+ const top=[G+LP*Math.sin(th),HZ+LP*Math.cos(th)],ph=crank(t),pin=[AX+run.r*Math.cos(ph),AZ+run.r*Math.sin(ph)]
+ // paddle
+ const bar=(a,b,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(X(a[0]),Z(a[1]));g.lineTo(X(b[0]),Z(b[1]));g.stroke()}
+ const dot=(p,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(X(p[0]),Z(p[1]),r*sc,0,7);g.fill()}
+ bar([G,HZ],top,.035*sc,C.panel);dot([G,HZ],.03,C.steel)
+ // motor plate and gearbox
+ g.fillStyle=C.steel;g.fillRect(X(AX-.36),Z(AZ-.1),.5*sc,.02*sc+2)
+ // crank bar with its holes
+ const u=[Math.cos(ph),Math.sin(ph)],e=(d,s)=>[AX+u[0]*d-u[1]*s,AZ+u[1]*d+u[0]*s]
+ g.fillStyle=C.hot;g.beginPath();[[-.0375,-.0445],[.2673,-.0445],[.2673,.0445],[-.0375,.0445]].forEach((q,i)=>{const v=e(...q);i?g.lineTo(X(v[0]),Z(v[1])):g.moveTo(X(v[0]),Z(v[1]))});g.closePath();g.fill()
+ for(let i=0;i<7;i++)dot(e(.0276+.03195*i,0),.009,i+1==run.hole?'#fff':C.air)
+ dot([AX,AZ],.022,C.steel);bar(pin,top,.028*sc,C.steel);dot(pin,.024,C.ink);dot(top,.024,C.ink)
+ g.fillStyle=C.ink;g.fillText('crank bar',X(AX)-Math.min(.3*sc,X(AX)-8),Z(AZ+.33));g.fillText('arm',X((AX+G)/2+.1),Z(AZ+.12));g.fillText('paddle',X(G)+.13*sc,Z(.98));g.textAlign='right';g.fillText('foam',X(G-.26),Z(.72));g.textAlign='left'
+ tracing()}
+function tracing(){const g=R.getContext('2d'),w=R.clientWidth,h=R.clientHeight;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);const L=62,r=w-14,m=h/2+8,k=(h/2-22)/75,E=end();g.font='500 13px Barlow,sans-serif';g.fillStyle='#d6eef1';g.strokeStyle='#ffffff40';g.lineWidth=1
+ for(const v of[-50,0,50]){g.beginPath();g.moveTo(L,m-v*k);g.lineTo(r,m-v*k);g.stroke();g.textAlign='right';g.fillText((v>0?'+':v<0?'−':'')+Math.abs(v)+' mm',L-8,m-v*k+4)}
+ g.textAlign='left';g.fillText('Water level at the dashed line',L,16)
+ g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();const n=Math.round((r-L)*Math.min(1,t/E));for(let i=0;i<=n;i++){const y=m-level(PX,E*i/(r-L))*1000*k;i?g.lineTo(L+i,y):g.moveTo(L+i,y)}g.stroke()
+ g.fillStyle='#ff9b63';g.beginPath();g.arc(L+n,m-level(PX,t)*1000*k,5,0,7);g.fill()}
+function pick(i,keep){run=runs[i];if(!run.e){const b=atob(run.eta);run.e=Int8Array.from(b,c=>c.charCodeAt(0)<<24>>24)}if(!keep)t=0;t=Math.min(t,end())
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i))
+ $('d1').textContent=run.hole+' of 7';$('d2').textContent=run.rpm+' rpm';$('d3').textContent=run.mm+' mm';$('d4').textContent=run.per.toFixed(2)+' s';show();draw()}
+const show=()=>{$('seek').value=t/end();$('clock').textContent=t.toFixed(1)+' s';$('play').textContent=on?'Pause':'Play'}
+function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run&&on){t+=d*(slow?.25:1);if(t>end())t=run.T*6;show();draw()}requestAnimationFrame(tick)}
+$('play').onclick=()=>{on=!on;show()};$('slow').onclick=e=>{slow=!slow;e.currentTarget.setAttribute('aria-pressed',slow)};$('seek').oninput=e=>{on=false;t=e.target.value*end();show();draw()}
+const ro=new ResizeObserver(size);ro.observe(document.body)
+const mo=new MutationObserver(()=>{colours();draw()});mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{colours();draw()})
+colours()
+fetch('data/crank-bar.json').then(r=>r.json()).then(j=>{runs=j;const b=(i,s)=>`<button type="button" data-i="${i}" aria-pressed="false">${s}</button>`
+ $('holes').innerHTML=runs.map((r,i)=>r.rpm==785?b(i,'Hole '+r.hole):'').join('')
+ $('speeds').innerHTML=runs.map((r,i)=>[r,i]).filter(([r])=>r.rpm!=785||r.hole==3).sort((a,c)=>a[0].rpm-c[0].rpm).map(([r,i])=>b(i,r.rpm+' rpm')).join('')
+ document.querySelectorAll('[data-i]').forEach(q=>q.onclick=()=>pick(+q.dataset.i,true))
+ pick(Math.max(0,runs.findIndex(r=>r.hole==4&&r.rpm==785)));t=run.T*5;size();document.fonts?.ready.then(draw)}).catch(()=>{$('lead').textContent='The saved runs did not load. Reload the page to try again.'})
+requestAnimationFrame(tick)
+}
+</script></body></html>
