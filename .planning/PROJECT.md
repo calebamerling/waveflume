@@ -12,16 +12,18 @@ A teammate opens a link, changes the motor speed or absorber, and immediately se
 
 ### Validated
 
-(None yet — ship to validate)
+Built, waiting for the team to try them:
+
+- Live water simulation at any motor speed in the live model's range
+- Absorber menu covering the absorbers already simulated
+- 3D tank built from the team's CAD, plus a side view
+- Playback of the saved full water simulations at the speeds that have them
+- A clear label on every result: live model or full simulation
+- Links that open exact settings
 
 ### Active
 
-- [ ] Live water simulation at any motor speed in the live model's range
-- [ ] Absorber menu covering the absorbers already simulated
-- [ ] 3D tank built from the team's CAD, plus a side view
-- [ ] Playback of the saved full water simulations at the speeds that have them
-- [ ] A clear label on every result: live model or full simulation
-- [ ] Links that open exact settings
+(None. See v2 in REQUIREMENTS.md)
 
 ### Out of Scope
 
@@ -70,6 +72,7 @@ A teammate opens a link, changes the motor speed or absorber, and immediately se
 | Own controls only | Shared rooms were planned, then dropped by the team lead. Links are enough | — Pending |
 | Any speed live, saved runs labeled | Flexible, without passing off the simpler model as the full one | — Pending |
 | Public, anyone with the link | Easiest for teammates, sponsor and professors. CAD shapes confirmed OK to publish for now | — Pending |
+| Show only what the team decides with | The first screen was cluttered. It now leads with the tank, two main controls and three numbers: wave height, share sent back, share of breaking height | — Pending |
 | 3D tank plus side view | 3D shows the hardware, the side view reads the waves | — Pending |
 
 ## Evolution

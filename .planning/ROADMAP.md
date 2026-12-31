@@ -7,7 +7,7 @@ First put a working live tank on the web so the team can use it right away. Then
 ## Phases
 
 - [x] **Phase 1: Live Tank Online** - A public page with the live side view, all controls and shareable links
-- [ ] **Phase 2: 3D Tank and Full Simulations** - The CAD flume, saved runs, labels and absorber comparison
+- [x] **Phase 2: 3D Tank and Full Simulations** - The CAD flume, saved runs, labels and absorber comparison
 
 ## Phase Details
 
@@ -39,7 +39,11 @@ Plans:
   3. Every screen says live model, full simulation or estimate, and playback is never offered for settings that were not run
   4. Two absorbers can be compared at the same speed
   5. Only the selected run downloads, not the whole set
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [x] 02-01: 3D tank, full simulations, labels and comparison
+- [x] 02-02: Simpler screen
 **UI hint**: yes
 
 ## Progress
@@ -49,4 +53,4 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Live Tank Online | 1/1 | Complete | 2026-12-31 |
-| 2. 3D Tank and Full Simulations | 0/TBD | Not started | - |
+| 2. 3D Tank and Full Simulations | 2/2 | Complete | 2026-12-31 |
