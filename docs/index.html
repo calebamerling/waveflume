@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waveflume: live wave simulator</title>
+<meta name="description" content="A live wave flume simulator. Change the motor speed and the absorber and watch the waves.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="scene">
+<div class="title"><h1>Live wave simulator</h1><p>Change the motor or the absorber and watch the waves. Tap the water to splash it.</p></div>
+<canvas id="scene" role="img" aria-label="Side view of the flume, drawn to scale: a turning crank, a rod, a hinged paddle and the waves it makes, with a rubber duck floating on them"></canvas>
+</header>
+<div class="verdict" id="verdict" data-s="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="vicon"/></svg><div id="vtext" aria-live="polite"></div></div>
+
+<main>
+<div class="tank"><canvas id="long" role="img" tabindex="0" aria-label="The whole tank from the back wall to the far end, with the paddle, the section joints, the waves and a probe. Left and right arrow keys move the probe."></canvas></div>
+<section class="band deep"><div class="in">
+<div class="share"><p><b>Live model.</b> Calculated as you watch, with simple wave theory. It isn’t a playback of the full water simulation.</p><button id="copy">Copy link to this setup</button><input id="link" type="text" readonly hidden aria-label="Link to this setup"></div>
+<div class="ends">
+<div><b>Tank</b><div class="btns" role="group" aria-label="Tank length"><button data-tank="long">30 ft, five sections</button><button data-tank="short">12 ft, today</button><button id="calm">Start from still water</button></div></div>
+<div><label for="end"><b>Absorber at the far end</b></label><select id="end"></select><p class="hint" id="ehint" aria-live="polite"></p></div>
+</div>
+<div class="panel">
+<div>
+<div class="ctl"><div class="row"><label for="rpm">Motor speed</label><input type="number" id="rpm" min="300" max="1751" step="1" inputmode="numeric"><span class="unit">rpm</span></div>
+<div class="row"><button class="sq" data-rpm="-10" aria-label="Slower by 10 rpm">−</button><input type="range" id="rpmS" min="300" max="1751" step="1" aria-label="Motor speed slider"><button class="sq" data-rpm="10" aria-label="Faster by 10 rpm">+</button></div></div>
+<div class="ctl"><div class="row"><label for="rad">Crank radius</label><input type="number" id="rad" min="1" max="12" step="any" inputmode="decimal"><span class="unit">in</span></div>
+<div class="row"><button class="sq" data-rad="-1" aria-label="Next smaller hole">−</button><input type="range" id="radS" min="1" max="12" step="0.1" aria-label="Crank radius slider"><button class="sq" data-rad="1" aria-label="Next larger hole">+</button></div>
+<p class="hint" id="hole"></p></div>
+<div class="btns"><button id="run">Stop motor</button><button id="slow" aria-pressed="false">Slow motion</button></div>
+<div class="btns" role="group" aria-label="Rod fitted"><button data-rod="new">New 37 in rod</button><button data-rod="old">Present 41 in arm</button></div>
+<div class="btns" id="presets" role="group" aria-label="Examples to try"></div>
+<p class="hint" id="phint"></p>
+</div>
+<div>
+<div class="nums">
+<div><span>Wave frequency</span><output id="oF"></output></div>
+<div><span>Wave height, calculated</span><output id="oH"></output></div>
+<div><span>Wavelength</span><output id="oL"></output></div>
+<div><span>Paddle stroke at the waterline</span><output id="oS"></output></div>
+</div>
+<div class="meter"><div class="row"><b>Share of breaking height</b><span id="mB"></span></div><div class="track"><i id="bB"></i><u style="width:75%"></u></div></div>
+<div class="meter"><div class="row"><b>Peak crank torque</b><span id="mT"></span></div><div class="track"><i id="bT"></i></div></div>
+<p class="hint" style="margin:10px 0 0">The orange mark is where the design says to stop, at 75% of breaking. The torque bar is full at the motor's limit. Wave height here leaves out echoes.</p>
+</div>
+</div></div></section>
+
+<section class="band"><div class="in split">
+<div><h2>Where each setting lands</h2>
+<p class="note">Tap anywhere to try that setting, or drag the orange dot. The thin lines join settings with the same wave height.</p>
+<canvas class="plot" id="map" role="img" aria-label="Map of motor speed against crank radius, showing where waves are clean, steep, too steep to run, or breaking"></canvas></div>
+<div><h2>Water level at the probe</h2>
+<p class="note" id="tnote"></p>
+<canvas class="plot" id="trace" role="img" aria-label="Live trace of the water level at the probe over the last 24 seconds, marking when the waves and their echo arrive"></canvas></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in split">
+<div><h2>What 18 more feet changes</h2>
+<p class="note" id="cnote"></p>
+<div class="pair" id="pair"></div>
+<table><thead><tr><th>At this speed</th><th>12 ft</th><th>30 ft</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<div><h2>Where things go</h2>
+<ul>
+<li><b>Probes:</b> keep them 54 in or more from the paddle, about three water depths, where its own splash has died out. In today's tank the foam already starts about 46 in from the paddle, so no spot is clear of both. The 30 ft tank leaves about 17 ft.</li>
+<li><b>Absorber:</b> keep it in the last section. Each foot it sits in from the end wall takes two feet off the echo's trip.</li>
+<li><b>Long runs:</b> length only buys time. Once echoes settle, the same absorber disturbs both tanks by about the same amount, so it still matters.</li>
+</ul>
+<div class="ctl" style="margin-top:18px"><div class="row"><label for="gapIn">Paddle to back wall</label><input type="number" id="gapIn" min="30" max="65" step="0.5" inputmode="decimal" style="background:var(--pale);color:var(--ink);color-scheme:inherit"><span style="width:20px">in</span></div>
+<p class="note" style="margin-top:6px">Scaled from last year's side view drawings, from the hinge to the wet side of the wall by the motor, good to about 2 in. This term's photo agrees within 3 in. Change it only if you move the paddle. It shifts the resonant speeds in today's tank.</p></div></div>
+</div></section>
+
+<section class="band deep"><div class="in"><h2>Checked against real waves</h2>
+<p>The solid bar was measured and the outlined bar is calculated for the present arm at 8.63 in, with no echo. The arm has one bearing position, so last year's runs used that radius too. Nothing was adjusted to make the bars match. Last year's waves were filmed about 54 in from the paddle, which the drawings put over the front of the foam.</p>
+<div class="runs" id="runs"></div>
+<p>One result the model can't settle: with the spring paddle in place, the incoming wave grew from 115 to 204 mm at the same 720 rpm. An echo can only add that much if it comes back in step with the paddle. In the model that takes a spring paddle standing roughly 18 to 24 in in front of the end wall, and at the wall itself the waves would shrink instead. The report doesn't say where it stood.</p>
+</div></section>
+
+<section class="band deep" style="padding-top:0"><div class="in"><h2>From motor to wave</h2>
+<ol class="chain" id="chain"></ol></div></section>
+
+<section class="band"><div class="in split">
+<div><h2>What to trust</h2>
+<ul>
+<li>Frequency follows from the gearbox. In the team's 720 rpm test the probes read 0.92 Hz, which matches.</li>
+<li>Heights near 1 Hz are calculated, and real ones came out 7 to 10% lower. Water leaks around the 20 in paddle in a 22 in flume, which would explain some of that. Far from 1 Hz, wait for new measurements.</li>
+<li>How much each absorber sends back comes from the full water simulations, run at eight speeds from 300 to 850 rpm with the 8.63 in crank. Speeds in between are read off a straight line, and anything above 850 rpm is only an estimate.</li>
+<li>The absorber is drawn standing still. Here it is only a number: the share of each wave it sends back. Echoes are timed from the end wall, so an absorber standing in front of it really answers a little sooner.</li>
+<li>Everything about the 30 ft tank is calculated, because it hasn't been built. Joints that aren't flush would add echoes of their own.</li>
+<li>The water moves by linear wave theory, started from rest by this paddle. It can't show a real breaker, so past the limit the crest is held at breaking height and drawn with foam.</li>
+</ul></div>
+<div><h2>What went in</h2>
+<ul>
+<li>18.5 in of water on both sides of a paddle hinged 1.5 in above the floor.</li>
+<li>Crank 37 in behind the hinge and 51 in above it, with the rod pin 50 in up the paddle. The hinge is 53 in from the back wall, scaled from last year's drawings.</li>
+<li>13.08 to 1 gearbox, 1 hp motor, steady crank speed.</li>
+<li>142 in of water in today's tank, from last year's report, and 72 in more for each of the three center sections.</li>
+<li>Friction on smooth, clean walls and floor, from Hunt's formula for a narrow channel.</li>
+<li>Holes every half inch from 1 to 8.5 in, as in the new crank plate design. That plate hasn't been made.</li>
+<li>The present 8.63 in radius comes from the hole centers on last year's Crank Arm drawing (8.635 in).</li>
+</ul></div>
+</div></section>
+</main>
+<script src="model.js"></script>
+<script src="absorbers.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

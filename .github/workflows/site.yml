@@ -1,0 +1,36 @@
+# Tests every push. On main it also publishes docs/ to GitHub Pages, once Pages is switched on
+# (Settings, Pages, Source: GitHub Actions). Until then the publish step is skipped.
+name: Test and publish
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, pages: read }
+    outputs: { pages: "${{ steps.pages.outputs.on }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test test/*.test.js
+      - id: pages
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent 2>/dev/null; then echo "on=yes" >> "$GITHUB_OUTPUT"
+          else echo "on=no" >> "$GITHUB_OUTPUT"; echo "GitHub Pages is off, so nothing was published."; fi
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && needs.test.outputs.pages == 'yes'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write, contents: read }
+    concurrency: { group: pages }
+    environment: { name: github-pages, url: "${{ steps.go.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - id: go
+        uses: actions/deploy-pages@v4
