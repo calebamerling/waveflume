@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A public website where the wave flume team runs the flume simulations live. Anyone with the link picks a motor speed, an absorber, a crank radius and a tank length, then watches the water respond in a 3D model of the tank and in a side view. People can experiment alone, send a link that opens their exact settings, or join a shared room where every screen follows the same tank.
+A public website where the wave flume team runs the flume simulations live. Anyone with the link picks a motor speed, an absorber, a crank radius and a tank length, then watches the water respond in a 3D model of the tank and in a side view. Everyone experiments on their own, and can send a link that opens their exact settings.
 
 ## Core Value
 
@@ -22,13 +22,13 @@ A teammate opens a link, changes the motor speed or absorber, and immediately se
 - [ ] Playback of the saved full water simulations at the speeds that have them
 - [ ] A clear label on every result: live model or full simulation
 - [ ] Links that open exact settings
-- [ ] Shared rooms where all screens follow the same tank
 
 ### Out of Scope
 
 - Controlling the real motor — this is a simulator; driving hardware from a public page is a safety risk
 - Logins and accounts — the team chose "anyone with the link"
 - Running new full water simulations in the browser — too slow to be live; the app plays back finished runs
+- Shared rooms — the team lead chose to have everyone try it on their own
 - New absorber designs — v1 shows the ones already simulated
 
 ## Context
@@ -67,11 +67,10 @@ A teammate opens a link, changes the motor speed or absorber, and immediately se
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Own controls plus shared rooms | Chosen by the team lead: explore alone, or together | — Pending |
+| Own controls only | Shared rooms were planned, then dropped by the team lead. Links are enough | — Pending |
 | Any speed live, saved runs labeled | Flexible, without passing off the simpler model as the full one | — Pending |
-| Public, anyone with the link | Easiest for teammates, sponsor and professors | — Pending |
+| Public, anyone with the link | Easiest for teammates, sponsor and professors. CAD shapes confirmed OK to publish for now | — Pending |
 | 3D tank plus side view | 3D shows the hardware, the side view reads the waves | — Pending |
-| Shared rooms come last | They are the only part needing a live service; everything else can be a static site | — Pending |
 
 ## Evolution
 

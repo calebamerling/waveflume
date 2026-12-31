@@ -35,14 +35,6 @@
 - [ ] **VIEW-06**: User can compare two absorbers at the same speed
 - [ ] **VIEW-07**: User can play the saved crank bar runs for each hole
 
-### Shared Rooms
-
-- [ ] **ROOM-01**: User can start a room and invite others with a link
-- [ ] **ROOM-02**: When one person changes a setting, every screen in the room changes within about a second
-- [ ] **ROOM-03**: User sees how many people are in the room
-- [ ] **ROOM-04**: Someone who joins late or reconnects gets the room's current settings
-- [ ] **ROOM-05**: If the room service is down, the app still works alone
-
 ## v2 Requirements
 
 - **CALC-01**: User enters a wanted wave and gets the crank settings that make it
@@ -56,6 +48,7 @@
 | Controlling the real motor | Safety risk from a public page |
 | Logins and accounts | The team chose anyone-with-the-link |
 | New full water simulations in the browser | Too slow to be live |
+| Shared rooms | Dropped by the team lead: everyone tries it on their own, and links are enough |
 
 ## Traceability
 
@@ -79,15 +72,10 @@
 | VIEW-05 | Phase 2 | Pending |
 | VIEW-06 | Phase 2 | Pending |
 | VIEW-07 | Phase 2 | Pending |
-| ROOM-01 | Phase 3 | Pending |
-| ROOM-02 | Phase 3 | Pending |
-| ROOM-03 | Phase 3 | Pending |
-| ROOM-04 | Phase 3 | Pending |
-| ROOM-05 | Phase 3 | Pending |
 
 **Coverage:**
-- v1 requirements: 23 total
-- Mapped to phases: 23
+- v1 requirements: 18 total
+- Mapped to phases: 18
 - Unmapped: 0 ✓
 
 ---

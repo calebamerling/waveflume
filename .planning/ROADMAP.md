@@ -2,13 +2,12 @@
 
 ## Overview
 
-First put a working live tank on the web so the team can use it right away. Then add the 3D tank and the saved full simulations. Shared rooms come last, because they need a live service and everything else does not.
+First put a working live tank on the web so the team can use it right away. Then add the 3D tank and the saved full simulations. Everyone uses the app on their own, with links to pass setups around.
 
 ## Phases
 
 - [ ] **Phase 1: Live Tank Online** - A public page with the live side view, all controls and shareable links
 - [ ] **Phase 2: 3D Tank and Full Simulations** - The CAD flume, saved runs, labels and absorber comparison
-- [ ] **Phase 3: Shared Rooms** - Everyone in a room sees and controls the same tank
 
 ## Phase Details
 
@@ -40,25 +39,11 @@ First put a working live tank on the web so the team can use it right away. Then
 **Plans**: TBD
 **UI hint**: yes
 
-### Phase 3: Shared Rooms
-**Goal**: The team can open one tank together and try settings as a group
-**Mode:** mvp
-**Depends on**: Phase 2
-**Requirements**: ROOM-01, ROOM-02, ROOM-03, ROOM-04, ROOM-05
-**Success Criteria** (what must be TRUE):
-  1. Two devices in the same room show the same settings, and a change on one reaches the other within about a second
-  2. A late joiner sees the room's current settings
-  3. The number of people in the room is shown
-  4. With the room service unreachable, the app still works alone
-**Plans**: TBD
-**UI hint**: yes
-
 ## Progress
 
-**Execution Order:** 1 → 2 → 3
+**Execution Order:** 1 → 2
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Live Tank Online | 0/TBD | Not started | - |
 | 2. 3D Tank and Full Simulations | 0/TBD | Not started | - |
-| 3. Shared Rooms | 0/TBD | Not started | - |
