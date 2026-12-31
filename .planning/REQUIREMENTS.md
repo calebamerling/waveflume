@@ -9,7 +9,7 @@
 
 - [x] **SIM-01**: User sees the water, paddle and crank move in real time in a side view
 - [x] **SIM-02**: Results match the original live simulator for the same settings and reflection value
-- [x] **SIM-03**: User sees wave height, frequency, wavelength, share of breaking height and crank torque for the current settings
+- [x] **SIM-03**: User sees wave height, share sent back against the 20% goal and share of breaking height at a glance, with frequency, wavelength and crank torque in smaller text
 - [x] **SIM-04**: User is warned when waves would break, torque is too high, or the crank radius can't be set on the real plate
 
 ### Controls
@@ -27,13 +27,13 @@
 
 ### 3D Tank and Saved Runs
 
-- [ ] **VIEW-01**: User can turn and zoom a 3D model of the flume, built from the CAD, with the water moving in it
-- [ ] **VIEW-02**: User sees the chosen absorber in the 3D tank
-- [ ] **VIEW-03**: User can play the full simulation when the settings match a saved run, including the absorber's own movement
-- [ ] **VIEW-04**: User can jump to the nearest saved run when the current settings don't match one
-- [ ] **VIEW-05**: Every result is labeled as live model, full simulation or estimate
-- [ ] **VIEW-06**: User can compare two absorbers at the same speed
-- [ ] **VIEW-07**: User can play the saved crank bar runs for each hole
+- [x] **VIEW-01**: User can turn and zoom a 3D model of the flume, built from the CAD, with the water moving in it
+- [x] **VIEW-02**: User sees the chosen absorber in the 3D tank
+- [x] **VIEW-03**: User can play the full simulation when the settings match a saved run, including the absorber's own movement
+- [x] **VIEW-04**: User can jump to the nearest saved run when the current settings don't match one
+- [x] **VIEW-05**: Every result is labeled as live model, full simulation or estimate
+- [x] **VIEW-06**: User can compare two absorbers at the same speed
+- [x] **VIEW-07**: User can play the saved crank bar runs for each hole
 
 ## v2 Requirements
 
@@ -65,13 +65,13 @@
 | CTRL-05 | Phase 1 | Complete |
 | SHARE-01 | Phase 1 | Waiting for GitHub Pages |
 | SHARE-02 | Phase 1 | Complete |
-| VIEW-01 | Phase 2 | Pending |
-| VIEW-02 | Phase 2 | Pending |
-| VIEW-03 | Phase 2 | Pending |
-| VIEW-04 | Phase 2 | Pending |
-| VIEW-05 | Phase 2 | Pending |
-| VIEW-06 | Phase 2 | Pending |
-| VIEW-07 | Phase 2 | Pending |
+| VIEW-01 | Phase 2 | Complete |
+| VIEW-02 | Phase 2 | Complete |
+| VIEW-03 | Phase 2 | Complete |
+| VIEW-04 | Phase 2 | Complete |
+| VIEW-05 | Phase 2 | Complete |
+| VIEW-06 | Phase 2 | Complete |
+| VIEW-07 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 18 total
@@ -80,4 +80,4 @@
 
 ---
 *Requirements defined: 2026-12-31*
-*Last updated: 2026-12-31 after initial definition*
+*Last updated: 2026-12-31 after Phase 2 and the simpler screen*
